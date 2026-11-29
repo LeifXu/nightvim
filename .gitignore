@@ -6,3 +6,9 @@ debug
 foo.*
 *.log
 data
+
+# Local diagnostic & upgrade reports
+INSTALL-REPORT.txt
+UPGRADE-REPORT.txt
+WORKSPACE-TESTS.txt
+health-report.txt
