@@ -24,7 +24,7 @@ return {
         { "n", "o", a.select_entry, {desc="Open entry"} },
       })
       return {
-        use_icons = false, enhanced_diff_hl = false,
+        use_icons = true, enhanced_diff_hl = true,
         view = {
           default = {layout="diff2_horizontal",disable_diagnostics=true},
           merge_tool = {layout="diff3_horizontal",disable_diagnostics=true},

@@ -5,10 +5,10 @@ return {
     opts = {
       merge_keywords = true,
       keywords = {
-        TODO = { icon = "T ", color = "info", alt = { "todo" } },
-        HACK = { icon = "H ", color = "warning", alt = { "hack" } },
-        ERROR = { icon = "E ", color = "error", alt = { "ERR", "error", "err" } },
-        BUG = { icon = "B ", color = "error", alt = { "bug" } },
+        TODO = { icon = " ", color = "info", alt = { "todo" } },
+        HACK = { icon = " ", color = "warning", alt = { "hack" } },
+        ERROR = { icon = " ", color = "error", alt = { "ERR", "error", "err" } },
+        BUG = { icon = " ", color = "error", alt = { "bug" } },
         -- BUG has its own category instead of being an alias of FIX.
         FIX = { alt = { "FIXME", "FIXIT", "ISSUE", "fix", "fixme", "fixit", "issue" } },
       },

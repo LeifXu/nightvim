@@ -15,7 +15,7 @@ return {
   } },
   { "akinsho/bufferline.nvim", opts = { options = {
     always_show_bufferline = false, show_close_icon = false, show_buffer_close_icons = false,
-    diagnostics = "nvim_lsp", separator_style = "thin",
+    diagnostics = "nvim_lsp",
     custom_filter = function(buf) return vim.bo[buf].buftype == "" and require("workspace.scope").contains(vim.api.nvim_buf_get_name(buf)) end,
   } } },
   { "folke/which-key.nvim", opts = { spec = {

@@ -79,7 +79,8 @@ Sidekick 已从活动配置禁用，不再提供 `Space aa/as/af/av/at/ap`、`Ct
 | `Space cd` / `Space xx` | 行诊断／诊断列表 |
 | `]d` / `[d` | 下一处／上一处诊断 |
 | `Space cf` / `Space uf` | 格式化／切换保存时格式化 |
-| `Space y` / `Space p` | 系统剪贴板复制／编辑区粘贴；删除修改仍用原生寄存器 |
+| `Space y` / `Space p` | 复制到 Windows 剪贴板／从 Windows 剪贴板粘贴 |
+| `d` / `D` / `x` / `X` / `Delete` / `c` / `C` | 编辑时保留已复制的内容。用 `"add` 剪切一行到寄存器 `a`，再用 `"ap` 粘贴 |
 
 Windows Terminal 对 Alt 和功能键的实际传递需人工验证；不便时终端管理键都可在原生 Ctrl-\ Ctrl-n 后使用。配置备份位于 `~/.local/state/nvim/config-backups/workspace-20261122-232835/`。更改配置后请重启 Neovim；先自行退出或安排好现有终端中的任务，勿直接在运行任务的旧会话中强制重载。
 

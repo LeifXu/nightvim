@@ -8,6 +8,10 @@ vim.opt.cursorline = true
 vim.opt.mouse = "a"
 vim.opt.autoread = true
 vim.opt.encoding = "utf-8"
+vim.opt.expandtab = true
+vim.opt.tabstop = 4
+vim.opt.shiftwidth = 4
+vim.opt.softtabstop = 4
 vim.opt.shell = "/bin/bash"
 -- Windows clipboard without implicit unnamedplus.
 vim.g.clipboard = {
@@ -24,6 +28,17 @@ vim.g.lazyvim_picker = "snacks"
 vim.g.lazyvim_explorer = "snacks"
 vim.opt.hidden = true
 vim.opt.splitkeep = "screen"
+vim.opt.pumblend = 0 -- keep popup menus crisp and consistent with floating windows
+
+-- Restore persisted light/dark mode before the colorscheme loads.
+do
+  local ok, lines = pcall(vim.fn.readfile, vim.fn.stdpath("state") .. "/theme-mode")
+  if ok and (lines[1] == "light" or lines[1] == "dark") then
+    vim.opt.background = lines[1]
+  else
+    vim.opt.background = "dark"
+  end
+end
 
 -- File navigation follows :pwd rather than an automatically detected parent repository.
 vim.g.root_spec = { "cwd" }

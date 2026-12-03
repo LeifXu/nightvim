@@ -36,6 +36,11 @@ function M.return_editor()
     end
   end
 end
+local function terminal_winbar(id, label, cwd)
+  local safe_label = label:gsub("%%", "%%%%")
+  local safe_dir = vim.fn.fnamemodify(cwd, ":t"):gsub("%%", "%%%%")
+  return (" %d · %s · %s "):format(id, safe_label, safe_dir)
+end
 local function hide_peers(position, except)
   for _,t in pairs(M.items) do
     if t ~= except and live(t) and t:valid() and t.opts.position == position then t:hide() end
@@ -54,7 +59,7 @@ function M.create(name, position)
     win = {
       position = position or "bottom", height = math.min(15, math.max(5, math.floor(vim.o.lines * 0.25))),
       width = position == "right" and 0.4 or 0, stack = false,
-      wo = { winbar = (" %d · %s · %s "):format(id, label, vim.fn.fnamemodify(cwd, ':t')), scrolloff = 0 },
+      wo = { winbar = terminal_winbar(id, label, cwd), scrolloff = 0 },
       bo = { buflisted = false, bufhidden = "hide", scrollback = 10000 },
       keys = { term_normal = false, q = "hide" },
     },
@@ -127,7 +132,7 @@ function M.rename()
   vim.ui.input({prompt="终端名称: ",default=t.workspace_name},function(name)
     if not name or name == "" then return end
     t.workspace_name = name
-    t.opts.wo.winbar = (" %d · %s "):format(t.workspace_id,name:gsub('%%','%%%%'))
+    t.opts.wo.winbar = terminal_winbar(t.workspace_id, name, t.workspace_cwd)
     if t:valid() then vim.wo[t.win].winbar = t.opts.wo.winbar end
   end)
 end

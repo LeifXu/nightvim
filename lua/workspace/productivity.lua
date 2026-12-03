@@ -1,7 +1,7 @@
 local M={}
 function M.scratch_toggle()
   if vim.b.productivity_scratch then
-    vim.cmd.close()
+    pcall(vim.cmd.close)
   else Snacks.scratch({ft='markdown'}) end
 end
 function M.scratch_new()

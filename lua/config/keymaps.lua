@@ -1,6 +1,33 @@
 vim.keymap.set({ "n", "x" }, "<leader>y", '"+y', { desc = "Copy to Windows clipboard" })
 vim.keymap.set("n", "<leader>p", '"+p', { desc = "Paste Windows clipboard" })
 vim.keymap.set("x", "<leader>p", '"+P', { desc = "Paste Windows clipboard" })
+
+-- Discard unqualified deletes and changes so p still pastes the last copy.
+local editing_keys = {
+  d = "Delete",
+  D = "Delete",
+  x = "Delete",
+  X = "Delete",
+  ["<Del>"] = "Delete",
+  c = "Change",
+  C = "Change",
+}
+for key, desc in pairs(editing_keys) do
+  -- The native Delete key ignores the register prefix. Use x to honor it.
+  local command = key == "<Del>" and "x" or key
+  vim.keymap.set({ "n", "x" }, key, function()
+    -- Harpoon uses dd followed by p to reorder its file list.
+    if vim.v.register == '"' and vim.bo.filetype ~= "harpoon" then
+      return '"_' .. command
+    end
+    return command
+  end, { desc = desc, expr = true, silent = true })
+end
+
+-- Remove Neovim 0.11+/0.12 built-in gr* LSP mappings so `gr` triggers without timeoutlen delay.
+for _, key in ipairs({ "gra", "gri", "grn", "grr", "grt", "grx" }) do
+  pcall(vim.keymap.del, "n", key)
+end
 vim.keymap.set("n", "gr", function() Snacks.picker.lsp_references() end, { desc = "References" })
 
 vim.keymap.set("i", "jk", "<Esc>", { desc = "Exit insert mode" })
@@ -48,10 +75,6 @@ map('n', '<leader>bo', function()
   local current = vim.api.nvim_get_current_buf()
   Snacks.bufdelete({filter=function(b) return b ~= current and vim.bo[b].buftype == '' end})
 end, 'Close other file buffers (confirm unsaved)')
-map('n', '<leader>e', function()
-  local existing = Snacks.picker.get({ source = 'explorer' })[1]
-  if existing then existing:close() else Snacks.explorer({cwd=LazyVim.root()}) end
-end, 'Toggle file explorer')
 map('n', '<leader>bD', function()
   if vim.bo.buftype == 'terminal' then term().terminate() else vim.cmd.bdelete() end
 end, 'Delete buffer / confirm terminal termination')
@@ -84,7 +107,10 @@ map('n', '<leader>ce', function()
   vim.diagnostic.show()
 end, 'Enable inline diagnostics')
 
-map('n', '<leader>uY', function() vim.g.visual_yank = vim.g.visual_yank == false end, 'Toggle native yank highlight')
+map('n', '<leader>uY', function()
+  vim.g.visual_yank = vim.g.visual_yank == false
+  vim.notify("复制高亮：" .. (vim.g.visual_yank and "已开启" or "已关闭"), vim.log.levels.INFO)
+end, 'Toggle native yank highlight')
 
 -- Keep LazyVim's Scratch keys, with project filtering and explicit named creation.
 map('n','<leader>.',function() require('workspace.productivity').scratch_toggle() end,'Toggle project Scratch')
